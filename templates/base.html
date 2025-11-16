@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      {% block title %}Django Notes{% endblock %}
+    </title>
+    <style>
+      /* ===== Reset & Body ===== */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, sans-serif;
+        background-color: #f7f9fc;
+        color: #333;
+      }
+
+      /* ===== Navbar ===== */
+      nav {
+        background-color: #1e293b;
+        color: white;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 30px;
+        box-shadow: 0 2px 10px #00000030;
+      }
+
+      .brand {
+        font-size: 20px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+      }
+
+      .brand a {
+        text-decoration: none;
+        color: #fff;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .nav-links a,
+      .nav-links button {
+        text-decoration: none;
+        color: white;
+        background: transparent;
+        border: none;
+        font-size: 14px;
+        padding: 8px 14px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: 0.2s ease;
+      }
+
+      .nav-links a:hover,
+      .nav-links button:hover {
+        background-color: #334155;
+      }
+
+      .btn-primary {
+        background-color: #3b82f6;
+      }
+
+      .btn-primary:hover {
+        background-color: #2563eb;
+      }
+
+      .user-greet {
+        background-color: #10b981;
+        color: white;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-weight: 600;
+      }
+
+      /* ===== Page Container ===== */
+      .container {
+        width: 90%;
+        max-width: 900px;
+        margin: 40px auto;
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px #00000020;
+      }
+
+      h2 {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+    </style>
+    {% block extra_head %}
+    {% endblock extra_head %}
+  </head>
+  <body>
+    <!-- ===== Navbar ===== -->
+    <nav>
+      <div class="brand">
+        <a href="{% url 'note_list' %}">📝 Django Notes</a>
+      </div>
+      <div class="nav-links">
+        {% if user.is_authenticated %}
+          <span class="user-greet">Hi, {{ user.username }}</span>
+          <a href="{% url 'note_add' %}" class="btn-primary">+ Add Note</a>
+          <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit">Logout</button>
+          </form>
+        {% else %}
+          <a href="{% url 'login' %}">Login</a>
+          <a href="{% url 'register' %}" class="btn-primary">Register</a>
+        {% endif %}
+      </div>
+    </nav>
+    <!-- ===== Page Body ===== -->
+    <div class="container">
+      {% block content %}{% endblock %}
+    </div>
+  </body>
+</html>

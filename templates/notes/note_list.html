@@ -1,0 +1,137 @@
+{% extends 'base.html' %}
+{% block extra_head %}
+  <style>
+  /* ===== Notes Page Styling ===== */
+  .search-bar {
+  display: flex;
+  justify-content: center;
+  margin: 20px 0;
+  }
+  .search-bar input {
+  width: 60%;
+  max-width: 400px;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: 0.2s ease;
+  }
+  .search-bar input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 4px #3b82f660;
+  outline: none;
+  }
+  /* ===== Add Note Button ===== */
+  .btn-add {
+  display: inline-block;
+  background-color: #3b82f6;
+  color: white;
+  text-decoration: none;
+  padding: 10px 15px;
+  border-radius: 6px;
+  font-weight: 500;
+  font-size: 14px;
+  margin-bottom: 20px;
+  transition: 0.2s ease;
+  }
+  .btn-add:hover {
+  background-color: #2563eb;
+  }
+  /* ===== Note Cards ===== */
+  .note-card {
+  background-color: white;
+  border-radius: 10px;
+  padding: 15px 20px;
+  box-shadow: 0 5px 12px #00000015;
+  margin-bottom: 18px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .note-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px #00000025;
+  }
+  .note-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  }
+  .note-title {
+  margin: 0;
+  color: #1e293b;
+  font-size: 18px;
+  font-weight: 600;
+  }
+  .note-buttons {
+  display: flex;
+  gap: 6px;
+  }
+  /* ===== Buttons inside Notes ===== */
+  .btn-edit,
+  .btn-delete {
+  border: none;
+  padding: 6px 10px;
+  border-radius: 5px;
+  color: white;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.2s ease;
+  }
+  .btn-edit {
+  background-color: #0284c7;
+  }
+  .btn-edit:hover {
+  background-color: #0369a1;
+  }
+  .btn-delete {
+  background-color: #ef4444;
+  }
+  .btn-delete:hover {
+  background-color: #dc2626;
+  }
+  .note-card p {
+  margin: 0 0 8px 0;
+  color: #4b5563;
+  font-size: 14px;
+  line-height: 1.4;
+  }
+  .note-date {
+  font-size: 12px;
+  color: #9ca3af;
+  }
+  </style>
+{% endblock extra_head %}
+{% block content %}
+  <!-- Add Note Button -->
+  <!-- Search Bar -->
+  {% if user.is_authenticated %}
+    <form class="search-bar" method="GET">
+      <input type="text"
+             name="search"
+             placeholder="Search notes..."
+             value="{{ request.GET.search }}" />
+    </form>
+    <a href="{% url 'note_add' %}" class="btn-add">+ Add Note</a>
+    <!-- Example Note Card -->
+    {% for note in notes %}
+      <div class="note-card">
+        <div class="note-header">
+          <h3 class="note-title">{{ note.title }}</h3>
+          <div class="note-buttons">
+            <form action="{% url 'note_edit' note.id %}">
+              <button href="" class="btn-edit">Edit</button>
+            </form>
+            <form method="post" action="{% url 'note_delete' note.id %}">
+              {% csrf_token %}
+              <button type="submit" class="btn-delete">Delete</button>
+            </form>
+          </div>
+        </div>
+        <p>{{ note.content }}</p>
+        <span class="note-date">{{ note.created_at }}</span>
+      </div>
+    {% endfor %}
+  {% else %}
+    <h2 class="title">Please login first!</h2>
+  {% endif %}
+{% endblock content %}

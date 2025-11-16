@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+{% block title %}Login{% endblock %}
+{% block extra_head %}
+  <style>
+    /* ===== Auth Form Styling (Login & Register) ===== */
+.auth-form {
+  margin-top: 30px;
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px #00000025;
+  width: 100%;
+  max-width: 400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.auth-form .form-group {
+  margin-bottom: 15px;
+}
+
+.auth-form label {
+  font-weight: 600;
+  display: block;
+  margin-bottom: 6px;
+  color: #1e293b;
+}
+
+.auth-form input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 14px;
+  background-color: #f8fafc;
+  transition: 0.2s ease;
+}
+
+.auth-form input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 5px #3b82f660;
+  outline: none;
+  background-color: #ffffff;
+}
+
+.auth-form .btn-group {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+/* ===== Buttons inside Auth Forms (Login & Register) ===== */
+.btn {
+  display: inline-block;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 6px;
+  color: white;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s ease-in-out;
+}
+
+/* Register (primary action) */
+.btn-save {
+  background-color: #3b82f6; /* blue-500 */
+}
+
+.btn-save:hover {
+  background-color: #2563eb; /* darker blue */
+  transform: translateY(-1px);
+  box-shadow: 0 3px 6px #3b82f650;
+}
+
+/* Login (secondary / cancel) */
+.btn-cancel {
+  background-color: #6b7280; /* gray-500 */
+}
+
+.btn-cancel:hover {
+  background-color: #4b5563; /* darker gray */
+  transform: translateY(-1px);
+  box-shadow: 0 3px 6px #6b728050;
+}
+
+  </style>
+{% endblock extra_head %}
+{% block content %}
+  <h2>🔑 Login</h2>
+  <form method="POST" class="auth-form">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <div class="form-group">
+      <label>Username</label>
+      {{ form.username }}
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      {{ form.password }}
+    </div>
+    <div class="btn-group">
+      <a href="{% url 'register' %}" class="btn btn-cancel">Register</a>
+      <button type="submit" class="btn btn-save">Login</button>
+    </div>
+  </form>
+{% endblock %}

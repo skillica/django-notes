@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% block title %}Add Note{% endblock %}
+{% block extra_head %}
+  <style>
+  /* ===== Add/Edit Note Form Styling ===== */
+.note-form {
+  margin-top: 25px;
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px #00000020;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+label {
+  font-weight: 600;
+  display: block;
+  margin-bottom: 5px;
+  color: #1e293b;
+}
+
+input[type="text"],
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 14px;
+  background-color: #f8fafc;
+  transition: 0.2s ease;
+}
+
+input[type="text"]:focus,
+textarea:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 5px #3b82f660;
+  outline: none;
+  background-color: #ffffff;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.btn-group {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.btn {
+  border: none;
+  padding: 10px 15px;
+  border-radius: 6px;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.2s ease;
+  text-decoration: none;
+}
+
+.btn-save {
+  background-color: #3b82f6;
+}
+
+.btn-save:hover {
+  background-color: #2563eb;
+}
+
+.btn-cancel {
+  background-color: #6b7280;
+}
+
+.btn-cancel:hover {
+  background-color: #4b5563;
+}
+
+  </style>
+{% endblock extra_head %}
+{% block content %}
+  <h2>➕ Add New Note</h2>
+  <form method="POST" class="note-form">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <div class="btn-group">
+      <a href="{% url 'note_list' %}" class="btn btn-cancel">Cancel</a>
+      <button type="submit" class="btn btn-save">Save Note</button>
+    </div>
+  </form>
+{% endblock %}

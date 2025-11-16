@@ -1,0 +1,59 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environment
+venv/
+env/
+ENV/
+.vscode/
+.venv/
+
+# Django stuff
+*.log
+*.pot
+*.pyc
+*.sqlite3
+db.sqlite3
+media/
+staticfiles/
+static/
+
+# Environment variables
+.env
+*.env
+
+# IDE files
+.idea/
+*.swp
+*~
+*.iml
+
+# VSCode
+.vscode/
+
+# Byte-compiled files
+*.pyo
+*.pyd
+
+# Build
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Pytest
+.pytest_cache/
+
+# Migrations (optional: keep if you want)
+# Uncomment if you don't want migrations in Git
+# */migrations/*
+# !*/migrations/__init__.py
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Django cache
+cache/
