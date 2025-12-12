@@ -17,7 +17,7 @@ Designed for educational use for students learning Django.
 
 # 🧩 1. How to Run the Application
 
-### 📌 Step 1 — Clone the repository
+# 📌 Step 1 — Clone the repository
 
 ```bash
 git clone https://github.com/your-username/django-notes.git
